@@ -1,0 +1,69 @@
+{
+  "slug": "annealing-qubo",
+  "name": "QUBO Solver (Annealing)",
+  "version": "1.0.0",
+  "author": "openqc-team",
+  "license": "Apache-2.0",
+  "description": "Solve a QUBO optimization problem via quantum/simulated annealing.",
+  "owner": "openqc",
+  "scope": "catalog",
+  "access": "open",
+  "implementation_mode": "catalog_synced",
+  "industries": [
+    "foundational"
+  ],
+  "techniques": [
+    "annealing"
+  ],
+  "difficulty": "beginner",
+  "computation_model": "annealing",
+  "algorithm_type": "annealing",
+  "qubit_count": 1,
+  "min_qubits": 1,
+  "recommended_backends": [
+    "vortex-annealing-sim"
+  ],
+  "tags": [
+    "optimization",
+    "annealing",
+    "qubo"
+  ],
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "qubo"
+    ],
+    "properties": {
+      "qubo": {
+        "type": "object",
+        "description": "QUBO matrix as {\"(i,j)\": value}"
+      },
+      "num_reads": {
+        "type": "number",
+        "description": "Number of samples (default 1000)"
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "best_solution": {
+        "type": "object"
+      },
+      "best_energy": {
+        "type": "number"
+      },
+      "samples": {
+        "type": "array"
+      }
+    }
+  },
+  "template_path": "template.py",
+  "status": "available",
+  "metadata": {
+    "year_introduced": null,
+    "source": "ported from in-image builtin",
+    "academic_intro": "What is quantum annealing? This template solves a raw QUBO problem by finding the lowest-energy configuration \u2014 a fundamentally different approach from gate-based computing.",
+    "expected_takeaway": "You will see how annealing naturally settles into low-energy solutions, demonstrating energy-based optimization."
+  }
+}
